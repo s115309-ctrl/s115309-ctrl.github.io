@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雄女大富翁｜校園探索之旅</title>
+<style>
+:root{
+  --navy:#253858; --wine:#8f294c; --ink:#27354b; --paper:#fffdf8;
+  --purple:#9b82c4; --blue:#6d9dcc; --green:#78a97e;
+  --yellow:#e2c05d; --pink:#d98eae; --brown:#98735d; --red:#c75b62;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; padding:28px 18px 40px; color:var(--ink);
+  font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+  background:radial-gradient(circle at 12% 10%,#f7e6ed 0,transparent 28%),
+             radial-gradient(circle at 88% 88%,#e2edf5 0,transparent 30%),#f4f0e8;
+}
+.page{max-width:1120px;margin:auto}
+.header{text-align:center;margin:0 auto 22px}
+.eyebrow{font-size:.78rem;letter-spacing:.24em;color:var(--wine);font-weight:800}
+h1{margin:7px 0 5px;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:.08em;color:var(--navy)}
+.subtitle{margin:0;color:#66738a;letter-spacing:.12em;font-size:.95rem}
+.game-layout{display:flex;align-items:stretch;gap:18px}
+.board-wrap{flex:1;min-width:0;padding:12px;border-radius:26px;background:linear-gradient(135deg,#fff,#f5e8d9);box-shadow:0 18px 50px #26344b22;border:1px solid #fff}
+.sidebar{width:220px;flex:0 0 220px;display:flex;flex-direction:column;gap:14px}
+.card-dock{margin:18px 0 14px;padding:18px;border-radius:22px;background:linear-gradient(135deg,#fffdf9,#f0e5dc);border:1px solid #e0d0be;box-shadow:0 12px 30px #26344b14}.dock-intro{text-align:center;margin-bottom:12px}.dock-intro h2{margin:0;color:var(--navy);font-size:1.1rem}.dock-intro p{margin:6px 0 0;color:#68758a;font-size:.88rem}.dock-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.dock-panel{min-width:0}.dock-panel.pending{outline:3px solid #d89b42;box-shadow:0 0 0 5px #d89b4230,0 10px 25px #26344b12}.dock-panel.pending .chance-draw-button>span{background:#8f294c;color:white;font-size:1rem}.dock-panel .drawn-card{width:min(100%,260px);min-height:120px;height:auto;padding:18px 14px;display:grid;place-items:center;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;line-height:1.6;font-weight:800;color:#39465d}.dock-panel .drawn-card:empty{padding:0}.dock-panel .chance-draw-button:disabled{opacity:.45;cursor:not-allowed}
+.side-panel{padding:16px 14px;border:1px solid #e3d6c7;border-radius:18px;background:linear-gradient(145deg,#fffdf9,#f5eadf);box-shadow:0 10px 25px #26344b12}
+.side-heading{margin:0 0 12px;color:var(--navy);font-size:1rem;font-weight:900;letter-spacing:.08em}
+.player-line{font-weight:800;font-size:.92rem;color:#39465d;margin:9px 0}
+.turn-box{margin-top:12px;padding:10px;border-radius:10px;background:#f7e9ed;color:var(--wine);font-weight:800;font-size:.9rem;line-height:1.6}
+.owned-title{margin:14px 0 7px;color:var(--navy);font-weight:900;font-size:.9rem}.owned-list{display:grid;gap:7px}.owned-player{padding:8px 9px;border-radius:9px;background:#f2f0ec;font-size:.8rem;line-height:1.55;color:#39465d;overflow-wrap:anywhere}.owned-player strong{color:var(--wine);display:block}.owned-land{display:block;margin-top:3px}
+#ownedList .owned-player{display:flex;align-items:center;flex-wrap:wrap;column-gap:6px}
+#ownedList .owned-player strong{display:inline}
+#ownedList .owned-player .asset-manage-button{margin-left:auto!important;border:0;border-radius:7px;background:#2869a8;color:#fff;font-weight:800;cursor:pointer;transition:background .15s,opacity .15s}
+#ownedList .owned-player .asset-manage-button:not(:disabled):hover{background:#1d527f}
+#ownedList .owned-player .asset-manage-button:disabled{background:#dedede;color:#929292;opacity:.65;cursor:not-allowed}
+#ownedList .owned-player .owned-land{flex-basis:100%;margin-top:3px}
+
+.game-modal{position:fixed;inset:0;z-index:1500;display:none;align-items:center;justify-content:center;padding:20px;background:#17243dcc}.game-modal.open{display:flex}.game-modal-card{width:min(100%,470px);max-height:88vh;overflow:auto;padding:26px 24px;border-radius:22px;background:linear-gradient(145deg,#fffdf8,#f4e8df);border:2px solid #d9c4ad;box-shadow:0 22px 70px #101c3580;text-align:center}.game-modal-card h2{margin:0 0 12px;color:var(--navy);font-size:1.25rem}.game-modal-card p{margin:8px 0;color:#526078;font-weight:800}.game-modal-card .modal-price{font-size:1.05rem;color:var(--wine)!important}.modal-actions{display:flex;justify-content:center;gap:14px;margin-top:20px}.modal-actions button{min-width:100px;padding:10px 22px;border:0;border-radius:999px;font:900 1rem inherit;cursor:pointer}.modal-yes{background:#8f294c;color:white}.modal-no{background:#e7e3dc;color:#39465d}.modal-details{display:grid;gap:7px;margin-top:12px;text-align:left;color:#39465d;font-size:.9rem;font-weight:750}.modal-details div{padding:7px 9px;background:#f0ece5;border-radius:8px}.rent-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.86rem;text-align:left}.rent-table th,.rent-table td{padding:8px 9px;border-bottom:1px solid #dfd7cb}.rent-table th{color:#526078;background:#eae5dc}.rent-table tr.current-rent{font-weight:1000;color:#762744;background:#f3dce4;outline:2px solid #d9a6b8}.rent-table tr.current-rent td:last-child{text-align:right}.rent-current-note{margin-top:8px;padding:9px 11px;border-radius:9px;background:#f3dce4;color:#762744;font-weight:900;text-align:center}.winner-choice{width:100%;padding:10px 12px;border:0;border-radius:10px;background:#e8e4f5;color:#403665;font:800 .95rem inherit;cursor:pointer}.winner-choice:hover{background:#d8d0ef}
+.card-stack{height:112px;display:flex;align-items:center;justify-content:center;position:relative;margin:2px auto 8px}
+.play-card{position:absolute;width:67px;height:92px;border:2px solid #fff;border-radius:8px;box-shadow:0 3px 8px #1d2b442b;display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.05rem;letter-spacing:.12em}
+.play-card > span{position:relative;z-index:2;display:block;color:#fff;text-shadow:0 1px 3px #26344b;font-weight:900;white-space:nowrap;}
+.play-card:after{content:"";position:absolute;inset:5px;border:1px solid #ffffffa8;border-radius:4px}
+.play-card.back{transform:translate(-10px,2px) rotate(-10deg);filter:brightness(.88)}
+.play-card.front{transform:translate(9px,-2px) rotate(8deg)}
+.chance-stack .play-card{background:linear-gradient(145deg,#d89b42,#a94c3f)}
+.fate-stack .play-card{background:linear-gradient(145deg,#7188bb,#493d79)}
+.chance-draw-button{display:block;width:100%;border:0;background:transparent;cursor:pointer;color:inherit;font:inherit;border-radius:12px;padding:0 0 4px}
+.chance-draw-button:focus-visible{outline:3px solid #d89b42;outline-offset:3px}
+.chance-draw-button>span{display:inline-block;padding:7px 12px;border-radius:999px;background:#f6e7d1;color:#8a4b32;font-size:.8rem;font-weight:900}
+.drawn-card-area{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px}
+.drawn-card{width:94px;height:124px;border-radius:9px;border:2px solid #bd8750;background:#fffdf9;box-shadow:0 4px 10px #26344b20;position:relative}
+.drawn-card:before{content:"";position:absolute;inset:5px;border:1px solid #e3d2bd;border-radius:5px}
+.drawn-card-label{margin:0;text-align:center;color:#68758a;font-size:.78rem;min-height:1.2em}
+.drawn-card.revealed{animation:card-reveal .38s ease-out}
+.fate-draw-button>span{background:#e8e4f5;color:#514477}
+.fate-draw-button:focus-visible{outline-color:#8c80bc}
+.fate-drawn-card{border-color:#8275b4}
+.fate-drawn-card:before{border-color:#d4cde9}
+@keyframes card-reveal{from{transform:translateY(8px) rotateY(90deg);opacity:.35}to{transform:translateY(0) rotateY(0);opacity:1}}
+.side-caption{text-align:center;font-size:.85rem;font-weight:900;color:#59657a}
+.equipment-art{display:flex;justify-content:center;align-items:center;gap:12px;padding:12px 0 4px}
+.die{width:48px;height:48px;border-radius:11px;background:#fff;border:2px solid #bdc5d0;box-shadow:0 4px 8px #26344b20;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:7px;gap:2px;transform:rotate(-8deg)}
+.die:nth-child(2){transform:rotate(9deg);background:#fff7e8;border-color:#d6b778}
+.pip{width:6px;height:6px;border-radius:50%;background:#293b59;align-self:center;justify-self:center}
+.pip.empty{visibility:hidden}
+.dice-widget{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0 2px}
+.dice-roll-button{border:0;background:transparent;padding:8px;cursor:pointer;border-radius:14px}
+.dice-roll-button:focus-visible{outline:3px solid #6d9dcc;outline-offset:3px}
+.dice-face{
+  width:78px;height:78px;padding:11px;border-radius:15px;
+  display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:3px;
+  background:linear-gradient(145deg,#fff,#e9edf2);border:2px solid #aeb8c6;
+  box-shadow:0 7px 14px #26344b2b,inset 0 1px 2px #fff;
+}
+.dice-face .pip{width:11px;height:11px;background:#27354b;border-radius:50%}
+.dice-face .pip.hidden{visibility:hidden}
+.dice-face.rolling{animation:dice-roll .65s ease-in-out}
+@keyframes dice-roll{
+  0%{transform:rotate(0) scale(1)}
+  25%{transform:rotate(100deg) scale(1.08)}
+  55%{transform:rotate(250deg) scale(.94)}
+  100%{transform:rotate(360deg) scale(1)}
+}
+.dice-hint{margin:0;text-align:center;font-size:.82rem;color:#68758a}
+.dice-result{min-height:1.5em;margin:0;text-align:center;font-size:1.05rem;font-weight:900;color:var(--wine)}
+.robot-icon{font-size:3.5rem;line-height:1.2;text-align:center;padding:8px 0 2px}
+
+.board{
+  width:min(100%,960px);aspect-ratio:1;margin:auto;display:grid !important;
+  grid-template-columns:repeat(11,minmax(0,1fr)) !important;
+  grid-template-rows:repeat(11,minmax(0,1fr)) !important;
+  grid-auto-flow:row;
+  gap:clamp(2px,.42vw,5px);padding:clamp(4px,1vw,10px);
+  border-radius:18px;background:#e7d9c6;border:2px solid #d5c4ad;
+}
+.space{
+  min-width:0;min-height:0;position:relative;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;overflow:hidden;
+  padding:3px;border:1px solid #d5c9b8;border-radius:5px;background:var(--paper);
+  box-shadow:0 1px 2px #26344b12;
+}
+.space-band{position:absolute;top:0;left:0;right:0;height:18%;background:#9aa8ba}
+.space-label{font-weight:900;line-height:1.2;font-size:clamp(7px,1.05vw,13px);z-index:1;word-break:keep-all}
+.space-meta{font-size:clamp(5px,.68vw,9px);color:#68758a;margin-top:4px;line-height:1.1;z-index:1}
+.robot-on-space{position:absolute;top:2px;right:3px;z-index:5;font-size:clamp(10px,1.2vw,15px);line-height:1}
+.property.purple .space-band{background:var(--purple)}
+.property.blue .space-band{background:var(--blue)}
+.property.green .space-band{background:var(--green)}
+.property.yellow .space-band{background:var(--yellow)}
+.property.pink .space-band{background:var(--pink)}
+.property.brown .space-band{background:var(--brown)}
+.property.red .space-band{background:var(--red)}
+.property.purple{background:#f7f2fc}
+.property.blue{background:#f0f6fc}
+.property.green{background:#f1f8f0}
+.property.yellow{background:#fffbed}
+.property.pink{background:#fcf1f6}
+.property.brown{background:#f7f1ed}
+.property.red{background:#fff0ef}
+.property.chance,.property.fate{background:#eef2f5}
+.property.chance .space-band,.property.fate .space-band{background:#7d91a3}
+.property.chance .space-label,.property.fate .space-label{color:#40566b}
+.special{background:#fff6e7}
+.special .space-label{color:var(--wine)}
+.special .space-band{height:100%;width:12%;right:auto;background:#e9b45e}
+.special.event .space-band{background:#6b9a8d}
+.special.rest .space-band{background:#9b82c4}
+.corner{background:linear-gradient(145deg,#fffdf6,#f3e5d5);border:2px solid #c8a96f}
+.corner .space-label{font-size:clamp(9px,1.35vw,16px);color:var(--wine)}
+.corner .space-meta{font-size:clamp(6px,.75vw,9px)}
+.corner .space-band{height:7px;background:var(--wine)}
+.corner.start{background:linear-gradient(145deg,#fff7d9,#f4d58e)}
+.corner.visit{background:linear-gradient(145deg,#f7e8ed,#e9cbd7)}
+.center{
+  grid-area:3 / 3 / 10 / 10;
+  border-radius:14px;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,#1d385f 0%,#315b83 53%,#8c3d5a 100%);
+  border:1px solid #ffffff24;
+}
+.center-tile{
+  position:absolute;
+  width:29%;
+  aspect-ratio:1.62;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:5px solid #111;
+  background:rgba(255,255,255,.13);
+  color:#fff;
+  font-weight:800;
+  font-size:clamp(14px,2.2vw,25px);
+  letter-spacing:.12em;
+  box-shadow:none;
+}
+.tile-chance{top:9%;left:7%;transform:rotate(-32deg)}
+.tile-fate{top:9%;right:7%;transform:rotate(48deg)}
+.tile-teaching{bottom:9%;left:7%;transform:rotate(30deg)}
+.tile-dorm{bottom:9%;right:7%;transform:rotate(-42deg)}
+
+/* 棋盤中央恢復主視覺徽章 */
+.center{display:grid;place-items:center;padding:5%}
+.center-emblem{width:min(78%,560px);height:min(78%,560px);aspect-ratio:1;border:3px solid #e9c7d1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff7ed;background:radial-gradient(circle at 50% 35%,#45678b 0%,#253858 55%,#6f2949 100%);box-shadow:0 0 0 9px #ffffff12,0 12px 30px #101c3555,inset 0 0 0 2px #ffffff20}
+.center-school{font-size:clamp(6px,.85vw,11px);letter-spacing:.17em;color:#f2cbd6;font-weight:800}
+.center-zebra{font-size:clamp(38px,7vw,78px);line-height:1.25;filter:drop-shadow(0 5px 4px #101c3566)}
+.center-title{font-size:clamp(18px,3vw,34px);font-weight:1000;letter-spacing:.12em;text-shadow:0 3px 10px #101c3580}
+.center-motto{margin-top:7px;font-size:clamp(6px,.8vw,10px);letter-spacing:.2em;color:#f0d9df}
+.center-ribbon{display:flex;align-items:center;gap:15px;margin-top:17px;padding:7px 18px;border:1px solid #f1d5dc;border-radius:999px;background:#ffffff16;font-weight:900;font-size:clamp(10px,1.2vw,14px);letter-spacing:.12em}
+.center-ribbon span:nth-child(2){color:#f2c56c}
+.player-zebra{position:absolute;z-index:8;left:50%;bottom:3px;transform:translateX(-50%);width:clamp(17px,2.2vw,27px);height:clamp(17px,2.2vw,27px);display:grid;place-items:center;border-radius:50%;font-size:clamp(13px,1.7vw,20px);line-height:1;background:var(--token-bg);border:2px solid var(--token-color);box-shadow:0 2px 5px #26344b66;filter:drop-shadow(0 1px 1px #fff);transition:left .18s,bottom .18s}
+.player-zebra.p1{--token-color:#e7a2bd;--token-bg:#8f294c}
+.player-zebra.p2{--token-color:#9ed5ef;--token-bg:#285c88}
+.player-zebra.p3{--token-color:#f2d27d;--token-bg:#98702c}
+.player-zebra.p4{--token-color:#a9d6a5;--token-bg:#39734c}
+.player-zebra .zebra-glyph{display:block;filter:grayscale(1) brightness(1.7);font-size:1em}
+.space.has-players .space-label{padding-bottom:clamp(12px,1.6vw,19px)}
+.legend{display:flex;justify-content:center;gap:10px 18px;flex-wrap:wrap;margin:17px auto 0;color:#66738a;font-size:.8rem}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.footer{text-align:center;margin-top:18px;color:#8b8b8b;font-size:.75rem;letter-spacing:.06em}
+@media(max-width:850px){
+ .game-layout{flex-direction:column}
+ .sidebar{width:100%;flex:0 0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dock-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ body{padding:16px 8px 26px}.board-wrap{padding:5px;border-radius:14px}
+ .board{gap:2px;padding:4px;border-radius:10px}.space{padding:1px;border-radius:3px}
+ .space-meta{margin-top:2px}.center{border-radius:7px}.legend{font-size:.68rem;gap:8px 12px}
+ .sidebar{gap:9px}.side-panel{padding:12px 10px}.side-heading{font-size:.9rem}
+ .card-dock{padding:12px}.dock-panel{padding:12px 10px}.dock-panel .drawn-card{min-height:108px;padding:12px 8px;font-size:.82rem}
+}
+/* 開始畫面 */
+.start-screen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;overflow:auto;padding:28px 18px;background:radial-gradient(ellipse at 50% 12%,#45668c 0%,transparent 42%),linear-gradient(135deg,#172d4d 0%,#253858 48%,#702b4a 100%);color:#fff}
+.start-screen:before,.start-screen:after{content:"";position:absolute;border:1px solid #ffffff22;border-radius:50%;pointer-events:none}
+.start-screen:before{width:min(90vw,850px);aspect-ratio:1;left:-28%;top:-52%}
+.start-screen:after{width:min(75vw,700px);aspect-ratio:1;right:-25%;bottom:-48%}
+.start-card{position:relative;z-index:1;width:min(100%,760px);min-height:min(88vh,700px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(24px,5vw,56px);border:1px solid #ffffff38;border-radius:34px;background:linear-gradient(145deg,#ffffff16,#ffffff08);box-shadow:0 25px 80px #101c35a6;backdrop-filter:blur(8px)}
+.start-kicker{font-size:.78rem;letter-spacing:.28em;font-weight:800;color:#f0c8d5}
+.start-title{margin:12px 0 4px;color:#fff;font-size:clamp(2.5rem,7vw,5rem);letter-spacing:.12em;text-shadow:0 5px 18px #101c3566}
+.start-subtitle{margin:0;color:#f4dfe6;letter-spacing:.16em;font-size:clamp(.85rem,2vw,1.05rem)}
+.zebra-stage{width:clamp(180px,34vw,270px);height:clamp(180px,34vw,270px);margin:22px 0 20px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#f8e8d9 0%,#e4b8bd 58%,#ffffff12 60%);box-shadow:0 0 0 12px #ffffff0b,0 14px 35px #101c354d}
+.zebra-mascot{font-size:clamp(105px,21vw,170px);line-height:1;filter:drop-shadow(0 10px 7px #1b233b55);transform:translateY(-3px)}
+.start-prompt{margin:0 0 16px;font-weight:800;letter-spacing:.1em;color:#fff4e8}
+.player-options{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.player-option{min-width:142px;padding:14px 28px;border:2px solid #f4d8df;border-radius:999px;background:linear-gradient(135deg,#fff8eb,#f1d7d9);color:#742c4b;font:900 1.08rem "Noto Sans TC","Microsoft JhengHei",sans-serif;cursor:pointer;box-shadow:0 8px 20px #111d3555;transition:transform .18s,box-shadow .18s}
+.player-option:hover{transform:translateY(-4px);box-shadow:0 13px 25px #111d356b}
+.player-option:focus-visible{outline:3px solid #f4c66f;outline-offset:4px}
+.start-note{margin:20px 0 0;color:#e7d8e1;font-size:.78rem;letter-spacing:.08em}
+body.game-started .start-screen{display:none}
+
+/* 機會／命運格：統一藍灰色 */
+.property.chance,.property.fate{background:#dce4ea}
+.property.chance .space-band,.property.fate .space-band{background:#7d91a3}
+.property.chance .space-label,.property.fate .space-label,
+.property.chance .space-meta,.property.fate .space-meta{color:#40566b}
+
+</style>
+</head>
+<body>
+<section class="start-screen" id="startScreen" aria-label="遊戲開始畫面">
+  <div class="start-card">
+    <div class="start-kicker">KAOHSIUNG GIRLS' SENIOR HIGH SCHOOL</div>
+    <h1 class="start-title">雄女大富翁</h1>
+    <p class="start-subtitle">校園探索・地點蒐集・青春限定之旅</p>
+    <div class="zebra-stage" role="img" aria-label="斑馬吉祥物"><span class="zebra-mascot">🦓</span></div>
+    <p class="start-prompt">請選擇遊玩人數</p>
+    <div class="player-options">
+      <button class="player-option" type="button" data-players="3">3 人遊玩</button>
+      <button class="player-option" type="button" data-players="4">4 人遊玩</button>
+    </div>
+    <p class="start-note">準備好一起展開雄女校園冒險了嗎？</p>
+  </div>
+</section>
+<main class="page">
+  <header class="header">
+    <div class="eyebrow">KAOHSIUNG GIRLS' SENIOR HIGH SCHOOL</div>
+    <h1>雄女大富翁</h1>
+    <p class="subtitle">校園探索・地點蒐集・青春限定之旅</p>
+  </header>
+  <div class="game-layout">
+  <section class="board-wrap" aria-label="雄女大富翁遊戲棋盤">
+    <div class="board">
+    <div class="space corner rest" style="grid-area:10 / 1 / 12 / 3">
+      <span class="space-band"></span><span class="space-label">學測倒數30天</span>
+      <span class="space-meta">特殊格</span>
+    </div>
+<div class="space corner start" style="grid-area:10 / 10 / 12 / 12">
+      <span class="space-band"></span><span class="space-label">起點</span>
+      <span class="space-meta">特殊格</span>
+    </div>
+<div class="space corner visit" style="grid-area:1 / 10 / 3 / 12">
+      <span class="space-band"></span><span class="space-label">自習室</span>
+      <span class="space-meta">特殊格</span>
+    </div>
+<div class="space corner free" style="grid-area:1 / 1 / 3 / 3">
+      <span class="space-band"></span><span class="space-label">暑假了!</span>
+      <span class="space-meta">特殊格</span>
+    </div>
+<div class="space property purple" style="grid-area:10 / 3 / 12 / 4" title="綜合大樓">
+      <span class="space-band"></span><span class="space-label">校長室</span>
+      <span class="space-meta">綜合大樓</span>
+    </div>
+<div class="space property purple" style="grid-area:10 / 9 / 12 / 10" title="綜合大樓">
+      <span class="space-band"></span><span class="space-label">學務處</span>
+      <span class="space-meta">綜合大樓</span>
+    </div>
+<div class="space property purple" style="grid-area:10 / 8 / 12 / 9" title="綜合大樓">
+      <span class="space-band"></span><span class="space-label">教務處</span>
+      <span class="space-meta">綜合大樓</span>
+    </div>
+<div class="space property purple" style="grid-area:10 / 7 / 12 / 8" title="綜合大樓">
+      <span class="space-band"></span><span class="space-label">教官室</span>
+      <span class="space-meta">綜合大樓</span>
+    </div>
+<div class="space property purple" style="grid-area:10 / 5 / 12 / 6" title="綜合大樓">
+      <span class="space-band"></span><span class="space-label">總務處</span>
+      <span class="space-meta">綜合大樓</span>
+    </div>
+<div class="space property purple" style="grid-area:10 / 4 / 12 / 5" title="綜合大樓">
+      <span class="space-band"></span><span class="space-label">輔導室</span>
+      <span class="space-meta">綜合大樓</span>
+    </div>
+<div class="space property blue" style="grid-area:9 / 1 / 10 / 3" title="教學大樓">
+      <span class="space-band"></span><span class="space-label">健康中心</span>
+      <span class="space-meta">教學大樓</span>
+    </div>
+<div class="space property green" style="grid-area:1 / 9 / 3 / 10" title="室外">
+      <span class="space-band"></span><span class="space-label">操場</span>
+      <span class="space-meta">室外</span>
+    </div>
+<div class="space property green" style="grid-area:3 / 10 / 4 / 12" title="室外">
+      <span class="space-band"></span><span class="space-label">室外籃球場</span>
+      <span class="space-meta">室外</span>
+    </div>
+<div class="space property green" style="grid-area:4 / 10 / 5 / 12" title="室外">
+      <span class="space-band"></span><span class="space-label">風雨球場</span>
+      <span class="space-meta">室外</span>
+    </div>
+<div class="space property green" style="grid-area:6 / 10 / 7 / 12" title="室外">
+      <span class="space-band"></span><span class="space-label">資源回收廠</span>
+      <span class="space-meta">室外</span>
+    </div>
+<div class="space property green" style="grid-area:7 / 10 / 8 / 12" title="室外">
+      <span class="space-band"></span><span class="space-label">榕園</span>
+      <span class="space-meta">室外</span>
+    </div>
+<div class="space property yellow" style="grid-area:8 / 10 / 9 / 12" title="活動中心">
+      <span class="space-band"></span><span class="space-label">室內羽球場</span>
+      <span class="space-meta">活動中心</span>
+    </div>
+<div class="space property yellow" style="grid-area:9 / 10 / 10 / 12" title="活動中心">
+      <span class="space-band"></span><span class="space-label">舞台</span>
+      <span class="space-meta">活動中心</span>
+    </div>
+<div class="space property pink" style="grid-area:5 / 1 / 6 / 3" title="藝能大樓">
+      <span class="space-band"></span><span class="space-label">電腦教室</span>
+      <span class="space-meta">藝能大樓</span>
+    </div>
+<div class="space property pink" style="grid-area:4 / 1 / 5 / 3" title="藝能大樓">
+      <span class="space-band"></span><span class="space-label">視聽會議室</span>
+      <span class="space-meta">藝能大樓</span>
+    </div>
+<div class="space property pink" style="grid-area:3 / 1 / 4 / 3" title="藝能大樓">
+      <span class="space-band"></span><span class="space-label">韻律教室</span>
+      <span class="space-meta">藝能大樓</span>
+    </div>
+<div class="space property brown" style="grid-area:1 / 3 / 3 / 4" title="體育館">
+      <span class="space-band"></span><span class="space-label">游泳池</span>
+      <span class="space-meta">體育館</span>
+    </div>
+<div class="space property brown" style="grid-area:1 / 4 / 3 / 5" title="體育館">
+      <span class="space-band"></span><span class="space-label">第一會議室</span>
+      <span class="space-meta">體育館</span>
+    </div>
+<div class="space property brown" style="grid-area:1 / 5 / 3 / 6" title="體育館">
+      <span class="space-band"></span><span class="space-label">視聽教室一</span>
+      <span class="space-meta">體育館</span>
+    </div>
+<div class="space property brown" style="grid-area:1 / 7 / 3 / 8" title="體育館">
+      <span class="space-band"></span><span class="space-label">綜合球場</span>
+      <span class="space-meta">體育館</span>
+    </div>
+<div class="space property brown" style="grid-area:1 / 8 / 3 / 9" title="體育館">
+      <span class="space-band"></span><span class="space-label">桌球場</span>
+      <span class="space-meta">體育館</span>
+    </div>
+<div class="space property red" style="grid-area:8 / 1 / 9 / 3" title="化學實驗室">
+      <span class="space-band"></span><span class="space-label">化學實驗室</span>
+      <span class="space-meta">化學實驗室</span>
+    </div>
+<div class="space property chance" style="grid-area:10 / 6 / 12 / 7" title="機會">
+      <span class="space-band"></span><span class="space-label">機會</span>
+      <span class="space-meta">機會</span>
+    </div>
+<div class="space property chance" style="grid-area:1 / 6 / 3 / 7" title="機會">
+      <span class="space-band"></span><span class="space-label">機會</span>
+      <span class="space-meta">機會</span>
+    </div>
+<div class="space property fate" style="grid-area:6 / 1 / 7 / 3" title="命運">
+      <span class="space-band"></span><span class="space-label">命運</span>
+      <span class="space-meta">命運</span>
+    </div>
+<div class="space property fate" style="grid-area:5 / 10 / 6 / 12" title="命運">
+      <span class="space-band"></span><span class="space-label">命運</span>
+      <span class="space-meta">命運</span>
+    </div>
+<div class="space property red" style="grid-area:7 / 1 / 8 / 3" title="生物實驗室">
+      <span class="space-band"></span><span class="space-label">生物實驗室</span>
+      <span class="space-meta">生物實驗室</span>
+    </div><section class="center" aria-label="棋盤中央主視覺">
+        <div class="center-emblem">
+          <div class="center-school">KAOHSIUNG GIRLS’ SENIOR HIGH SCHOOL</div>
+          <div class="center-zebra">🦓</div>
+          <div class="center-title">雄女大富翁</div>
+          <div class="center-motto">CAMPUS ADVENTURE · KGHS</div>
+          <div class="center-ribbon"><span>機會</span><span>✦</span><span>命運</span></div>
+        </div>
+      </section>
+    </div>
+  </section>
+  <aside class="sidebar" aria-label="遊戲資訊與道具">
+    <section class="side-panel">
+      <h2 class="side-heading">玩家資訊</h2>
+      <p class="player-line" id="playerCount">遊玩人數：尚未選擇</p>
+      <div class="turn-box" id="currentTurn">現在輪到：尚未開始</div>
+      <div class="owned-title">玩家資金</div>
+      <div class="owned-list" id="fundsList"><div class="owned-player">尚未開始遊戲</div></div>
+      <div class="owned-title">已購買土地</div>
+      <div class="owned-list" id="ownedList"><div class="owned-player">尚未開始遊戲</div></div>
+    </section>
+    <section class="side-panel">
+      <h2 class="side-heading">擲骰子</h2>
+      <div class="dice-widget">
+        <button class="dice-roll-button" id="rollDice" type="button" aria-label="擲骰子">
+          <span class="dice-face" id="diceFace" data-value="1" aria-hidden="true">
+            <i class="pip"></i><i class="pip hidden"></i><i class="pip hidden"></i>
+            <i class="pip hidden"></i><i class="pip hidden"></i><i class="pip hidden"></i>
+            <i class="pip hidden"></i><i class="pip hidden"></i><i class="pip hidden"></i>
+          </span>
+        </button>
+        <p class="dice-hint">點擊骰子即可擲骰</p>
+        <p class="dice-result" id="diceResult" aria-live="polite">尚未擲骰</p>
+      </div>
+    </section>
+
+  </aside>
+  </div>
+
+  <section class="card-dock" id="cardDock" aria-label="機會與命運牌卡區">
+    <div class="dock-intro">
+      <h2>校園事件牌卡區</h2>
+      <p id="cardDockHint">走到機會或命運格時，請在此翻牌。</p>
+    </div>
+    <div class="dock-cards">
+    <section class="side-panel dock-panel">
+      <h2 class="side-heading">機會牌卡</h2>
+      <button class="chance-draw-button" id="drawChance" type="button" disabled aria-label="洗牌並抽取一張機會牌卡">
+        <div class="card-stack chance-stack" aria-hidden="true">
+          <div class="play-card back"><span>機會</span></div>
+          <div class="play-card front"><span>機會</span></div>
+        </div>
+        <span>洗牌並抽一張</span>
+      </button>
+      <div class="drawn-card-area" aria-live="polite">
+        <div class="drawn-card blank" id="drawnChanceCard" aria-label="尚未抽取機會牌卡"></div>
+        <p class="drawn-card-label" id="chanceStatus">尚未抽牌</p>
+      </div>
+    </section>
+    <section class="side-panel dock-panel">
+      <h2 class="side-heading">命運牌卡</h2>
+      <button class="chance-draw-button fate-draw-button" id="drawFate" type="button" disabled aria-label="洗牌並抽取一張命運牌卡">
+        <div class="card-stack fate-stack" aria-hidden="true">
+          <div class="play-card back"><span>命運</span></div>
+          <div class="play-card front"><span>命運</span></div>
+        </div>
+        <span>洗牌並抽一張</span>
+      </button>
+      <div class="drawn-card-area" aria-live="polite">
+        <div class="drawn-card blank fate-drawn-card" id="drawnFateCard" aria-label="尚未抽取命運牌卡"></div>
+        <p class="drawn-card-label" id="fateStatus">尚未抽牌</p>
+      </div>
+    </section>
+    </div>
+  </section>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--purple)"></i>綜合大樓</span>
+    <span><i class="dot" style="background:var(--blue)"></i>教學大樓</span>
+    <span><i class="dot" style="background:var(--green)"></i>室外</span>
+    <span><i class="dot" style="background:var(--yellow)"></i>活動中心</span>
+    <span><i class="dot" style="background:var(--pink)"></i>藝能大樓</span>
+    <span><i class="dot" style="background:var(--brown)"></i>體育館</span>
+    <span><i class="dot" style="background:var(--red)"></i>化學／生物實驗室</span>
+    <span><i class="dot" style="background:#7d91a3"></i>機會／命運</span>
+  </div>
+  <div class="game-modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalQuestion">
+  <div class="game-modal-card">
+    <h2 id="modalQuestion">要購買這個地點嗎？</h2>
+    <p id="modalPlace"></p><p class="modal-price" id="modalPrice"></p><div id="modalDetails" class="modal-details"></div>
+    <div class="modal-actions"><button class="modal-yes" id="modalYes" type="button">要</button><button class="modal-no" id="modalNo" type="button">不要</button></div>
+  </div>
+</div>
+</main>
+
+<script>
+(() => {
+  const button = document.getElementById('rollDice');
+  const face = document.getElementById('diceFace');
+  const result = document.getElementById('diceResult');
+  if (!button || !face || !result) return;
+
+  const patterns = {
+    1: [4],
+    2: [0, 8],
+    3: [0, 4, 8],
+    4: [0, 2, 6, 8],
+    5: [0, 2, 4, 6, 8],
+    6: [0, 2, 3, 5, 6, 8]
+  };
+
+  const board = document.querySelector('.board');
+  const playerCountLabel = document.getElementById('playerCount');
+  const currentTurnLabel = document.getElementById('currentTurn');
+  const playerNames = ['玩家 1','玩家 2','玩家 3','玩家 4'];
+  const playerPositions = [0,0,0,0];
+  let activePlayers = 0;
+  let currentPlayer = 0;
+  let isMoving = false;
+  let gameOver = false;
+  let bankruptPlayer = null;
+  let liquidationPlayer = null;
+  let resolveLiquidation = null;
+  // 每位玩家獨立記錄尚需跳過的回合數；特殊事件期間鎖定所有操作。
+  const pausedTurns = [0,0,0,0];
+  let timedEventActive = false;
+  let timedEventTimer = null;
+
+  let track = [];
+  const ownedList = document.getElementById('ownedList');
+  const fundsList = document.getElementById('fundsList');
+  const gameModal = document.getElementById('gameModal');
+  const modalQuestion = document.getElementById('modalQuestion');
+  const modalPlace = document.getElementById('modalPlace');
+  const modalPrice = document.getElementById('modalPrice');
+  const modalDetails = document.getElementById('modalDetails');
+  const modalYes = document.getElementById('modalYes');
+  const modalNo = document.getElementById('modalNo');
+  const owned = [[],[],[],[]];
+  // 每位玩家各自記錄每塊土地上的機器人數量。
+  const robots = [new Map(),new Map(),new Map(),new Map()];
+  // 每位玩家起始資金 1,500 元。
+  const funds = [1500,1500,1500,1500];
+  let modalResolve = null;
+  let assetModalPlayer = null;
+  let assetModalForced = false;
+
+  const askChoice = (question, place, priceText='', details='') => new Promise(resolve => {
+    modalQuestion.textContent = question;
+    modalPlace.textContent = place;
+    modalPrice.textContent = priceText;
+    modalDetails.innerHTML = details;
+    modalYes.textContent = '要';
+    modalNo.textContent = '不要';
+    modalYes.style.display = '';
+    modalNo.style.display = '';
+    modalYes.style.display = '';
+    modalNo.style.display = '';
+    gameModal.classList.add('open');
+    modalResolve = resolve;
+  });
+  const closeChoice = answer => {
+    gameModal.classList.remove('open');
+    if (modalResolve) { const done = modalResolve; modalResolve = null; done(answer); }
+  };
+
+  // 顯示不可手動關閉的 3 秒特殊事件視窗，倒數結束後才執行後續流程。
+  const showTimedEvent = (title, message, onComplete) => new Promise(resolve => {
+    if (timedEventTimer) window.clearInterval(timedEventTimer);
+    timedEventActive = true;
+    modalQuestion.textContent = title;
+    modalPlace.textContent = message;
+    modalPrice.textContent = '3 秒後自動繼續...';
+    modalDetails.innerHTML = '';
+    modalYes.style.display = 'none';
+    modalNo.style.display = 'none';
+    gameModal.classList.add('open');
+    let remaining = 3;
+    timedEventTimer = window.setInterval(() => {
+      remaining -= 1;
+      if (remaining > 0) {
+        modalPrice.textContent = `${remaining} 秒後自動繼續...`;
+        return;
+      }
+      window.clearInterval(timedEventTimer);
+      timedEventTimer = null;
+      gameModal.classList.remove('open');
+      timedEventActive = false;
+      onComplete?.();
+      resolve();
+    }, 1000);
+  });
+
+  const advanceToNextPlayer = async fromPlayer => {
+    if (gameOver) return;
+    currentPlayer = (fromPlayer + 1) % activePlayers;
+    currentTurnLabel.textContent = `現在輪到：${playerNames[currentPlayer]}`;
+    refreshOwned();
+    // 若下一位玩家有暫停回合，直接顯示事件並在倒數後繼續傳遞回合。
+    while (activePlayers && !gameOver && pausedTurns[currentPlayer] > 0) {
+      const skippedPlayer = currentPlayer;
+      isMoving = true;
+      // 上一位玩家的動作完成後，先留出短暫緩衝，再顯示暫停提示。
+      await new Promise(resolve => window.setTimeout(resolve, 1200));
+      if (gameOver) return;
+      await showTimedEvent('再撐一下!', `${playerNames[skippedPlayer]} 本回合暫停，下一回合即可繼續遊戲`, () => {
+        pausedTurns[skippedPlayer] = Math.max(0, pausedTurns[skippedPlayer] - 1);
+      });
+      isMoving = false;
+      currentPlayer = (skippedPlayer + 1) % activePlayers;
+      currentTurnLabel.textContent = `現在輪到：${playerNames[currentPlayer]}`;
+      refreshOwned();
+    }
+  };
+  // 將彈出視窗的「要／不要」按鈕接上事件；否則等待中的購地流程不會繼續。
+  modalYes.addEventListener('click', () => {
+    if (assetModalPlayer != null) closeAssetManager();
+    else closeChoice(true);
+  });
+  modalNo.addEventListener('click', () => closeChoice(false));
+  const showPropertyInfo = (name, buyer, robotCount) => new Promise(resolve => {
+    const data = propertyData[name];
+    const currentRent = data.rents[robotCount];
+    const stageLabels = ['0 隻機器人（無機器人）','1 隻機器人','2 隻機器人','3 隻機器人'];
+    modalQuestion.textContent = '土地過路費明細';
+    modalPlace.textContent = `地點：${name}｜地主：${playerNames[buyer]}｜目前機器人：${robotCount} 隻`;
+    modalPrice.textContent = `本次應付金額：$${currentRent}`;
+    modalDetails.innerHTML = `
+      <div>土地價格：$${data.price}</div>
+      <div>目前機器人數量：${robotCount}/3</div>
+      <strong>各階段過路費一覽表</strong>
+      <table class="rent-table" aria-label="各階段過路費一覽表">
+        <thead><tr><th>機器人數量</th><th>過路費</th><th>狀態</th></tr></thead>
+        <tbody>${data.rents.map((rent, index) => `
+          <tr class="${index === robotCount ? 'current-rent' : ''}">
+            <td>${stageLabels[index]}</td><td>$${rent}</td>
+            <td>${index === robotCount ? '◀ 目前應付' : ''}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+      <div class="rent-current-note">目前符合：${robotCount} 隻機器人，應付 $${currentRent}</div>`;
+    modalYes.textContent = '關閉';
+    modalNo.style.display = 'none';
+    modalYes.style.display = '';
+    gameModal.classList.add('open');
+    modalResolve = resolve;
+  });
+
+  // 地點價格資料：price=土地價；rents 依序為 0、1、2、3 隻機器人時的總過路費。
+  const propertyData = {
+    '學務處': {price:60, rents:[10,35,60,85]},
+    '教務處': {price:80, rents:[15,45,80,110]},
+    '教官室': {price:80, rents:[15,45,80,110]},
+    '總務處': {price:100, rents:[15,55,95,135]},
+    '輔導室': {price:100, rents:[15,55,95,135]},
+    '校長室': {price:140, rents:[20,75,130,190]},
+    '健康中心': {price:120, rents:[20,70,115,165]},
+    '室內羽球場': {price:140, rents:[20,75,130,190]},
+    '舞台': {price:160, rents:[25,90,155,220]},
+    '資源回收廠': {price:100, rents:[15,55,95,135]},
+    '榕園': {price:140, rents:[20,75,130,190]},
+    '室外籃球場': {price:160, rents:[25,90,155,220]},
+    '風雨球場': {price:180, rents:[25,100,170,240]},
+    '操場': {price:200, rents:[30,110,190,270]},
+    '韻律教室': {price:180, rents:[25,100,170,240]},
+    '視聽會議室': {price:200, rents:[30,110,190,270]},
+    '電腦教室': {price:220, rents:[35,125,210,300]},
+    '生物實驗室': {price:240, rents:[35,130,230,325]},
+    '化學實驗室': {price:260, rents:[40,145,250,350]},
+    '桌球場': {price:220, rents:[35,125,210,300]},
+    '視聽教室一': {price:240, rents:[35,130,230,325]},
+    '第一會議室': {price:260, rents:[40,145,250,350]},
+    '綜合球場': {price:280, rents:[40,150,265,375]},
+    '游泳池': {price:320, rents:[50,180,305,435]}
+  };
+
+  const cardDockHint = document.getElementById('cardDockHint');
+  let pendingCardType = null;
+  let pendingCardPlayer = null;
+  let resolvePendingCard = null;
+
+  const openWinnerPicker = player => new Promise(resolve => {
+    modalQuestion.textContent = '競賽結果';
+    modalPlace.textContent = '請選擇本次競賽的贏家：';
+    modalPrice.textContent = '';
+    modalDetails.innerHTML = Array.from({length:activePlayers}, (_,i) =>
+      `<button type="button" class="winner-choice" data-winner="${i}">${playerNames[i]}</button>`
+    ).join('');
+    modalYes.style.display = 'none';
+    modalNo.style.display = 'none';
+    gameModal.classList.add('open');
+    const choose = event => {
+      const btn = event.target.closest('[data-winner]');
+      if (!btn) return;
+      modalDetails.removeEventListener('click', choose);
+      gameModal.classList.remove('open');
+      modalYes.style.display = '';
+      modalNo.style.display = '';
+      resolve(Number(btn.dataset.winner));
+    };
+    modalDetails.addEventListener('click', choose);
+  });
+
+  const applyCardEffect = async (card, player, kind) => {
+    if (!card || !card.type) return;
+    if (kind === 'fate' && card.type === 'competition') {
+      const winner = await openWinnerPicker(player);
+      const prize = Number(card.prize || 0);
+      if (!changeFunds(winner, prize)) return;
+      cardDockHint.textContent = `${playerNames[winner]}獲勝，獲得獎金 $${prize.toLocaleString('zh-TW')}！`;
+      return;
+    }
+    if (kind === 'fate' && card.type === 'activity') {
+      cardDockHint.textContent = '實體活動牌：請全體玩家依卡牌文字完成活動；不變動任何玩家資金。';
+      return;
+    }
+    if (card.type === 'money') {
+      const amount = Number(card.amount || 0);
+      if (!changeFunds(player, amount)) return;
+      cardDockHint.textContent = amount > 0
+        ? `${playerNames[player]}資金增加 $${amount.toLocaleString('zh-TW')}。`
+        : amount < 0
+          ? `${playerNames[player]}資金減少 $${Math.abs(amount).toLocaleString('zh-TW')}。`
+          : `${playerNames[player]}資金不變。`;
+      return;
+    }
+    if (card.type === 'move') {
+      const steps = Number(card.steps || 0);
+      const direction = steps >= 0 ? 1 : -1;
+      for (let n = 0; n < Math.abs(steps); n++) {
+        playerPositions[player] = (playerPositions[player] + direction + track.length) % track.length;
+      }
+      renderTokens();
+      cardDockHint.textContent = `${playerNames[player]}依牌卡移動 ${steps} 格。`;
+      await handleLanding(player, true);
+    }
+  };
+
+  const drawPendingCard = async kind => {
+    if (!pendingCardType || pendingCardType !== kind || pendingCardPlayer == null || !resolvePendingCard) return;
+    const resolve = resolvePendingCard;
+    resolvePendingCard = null;
+    const card = kind === 'chance' ? drawChanceCard() : drawFateCard();
+    const cardText = card?.text || '此牌卡內容尚未設定，請提供牌卡文字與效果。';
+    const el = document.getElementById(kind === 'chance' ? 'drawnChanceCard' : 'drawnFateCard');
+    const status = document.getElementById(kind === 'chance' ? 'chanceStatus' : 'fateStatus');
+    el.textContent = cardText;
+    el.classList.remove('revealed');
+    void el.offsetWidth;
+    el.classList.add('revealed');
+    status.textContent = `已翻牌：${cardText}`;
+    document.getElementById('drawChance').disabled = true;
+    document.getElementById('drawFate').disabled = true;
+    document.getElementById('drawChance').querySelector('span').textContent = '洗牌並抽一張';
+    document.getElementById('drawFate').querySelector('span').textContent = '洗牌並抽一張';
+    const player = pendingCardPlayer;
+    pendingCardType = null;
+    pendingCardPlayer = null;
+    document.querySelectorAll('.dock-panel').forEach(panel => panel.classList.remove('pending'));
+    await applyCardEffect(card, player, kind);
+    if (gameOver) { resolve(); return; }
+    await waitForLiquidation(player);
+    if (gameOver) { resolve(); return; }
+    status.textContent = `已翻牌：${cardText}`;
+    cardDockHint.textContent = `${playerNames[player]}抽到${kind === 'chance' ? '機會' : '命運'}牌：${cardText}`;
+    resolve();
+  };
+
+  const waitForCard = (kind, player) => new Promise(resolve => {
+    pendingCardType = kind;
+    pendingCardPlayer = player;
+    resolvePendingCard = resolve;
+    const panel = document.getElementById(kind === 'chance' ? 'drawChance' : 'drawFate').closest('.dock-panel');
+    document.querySelectorAll('.dock-panel').forEach(p => p.classList.remove('pending'));
+    panel.classList.add('pending');
+
+    // 只開放本次踩中的牌堆；另一個牌堆維持鎖定，等待玩家親自點擊。
+    const chanceButton = document.getElementById('drawChance');
+    const fateButton = document.getElementById('drawFate');
+    chanceButton.disabled = kind !== 'chance';
+    fateButton.disabled = kind !== 'fate';
+    chanceButton.querySelector('span').textContent = kind === 'chance' ? '點擊翻牌' : '洗牌並抽一張';
+    fateButton.querySelector('span').textContent = kind === 'fate' ? '點擊翻牌' : '洗牌並抽一張';
+    cardDockHint.textContent = `${playerNames[player]}踩到「${kind === 'chance' ? '機會' : '命運'}」格，請點擊「${kind === 'chance' ? '機會牌卡' : '命運牌卡'}」抽牌！`;
+    document.getElementById('cardDock').scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+
+  const refreshOwned = () => {
+    if (!activePlayers) {
+      ownedList.innerHTML = '<div class="owned-player">尚未開始遊戲</div>';
+      fundsList.innerHTML = '<div class="owned-player">尚未開始遊戲</div>';
+      return;
+    }
+    ownedList.innerHTML = Array.from({length:activePlayers}, (_,i) => {
+      const lands = owned[i].map(name => {
+        const count = robots[i].get(name) || 0;
+        return `${name}${count > 0 ? ` 🤖×${count}` : ''}`;
+      }).join('、');
+      const canManage = i === currentPlayer || liquidationPlayer === i;
+      return `<div class="owned-player"><strong>${playerNames[i]}</strong> <button type="button" class="asset-manage-button" data-manage-player="${i}" ${canManage ? '' : 'disabled'} style="font-size:11px;padding:3px 7px;margin-left:4px">管理／變賣</button><span class="owned-land">${lands || '尚未購買土地'}</span></div>`;
+    }).join('');
+    fundsList.innerHTML = Array.from({length:activePlayers}, (_,i) =>
+      `<div class="owned-player"><strong>${playerNames[i]}：$${funds[i].toLocaleString('zh-TW')}</strong></div>`
+    ).join('');
+  };
+
+  const endGameForBankruptcy = player => {
+    if (gameOver) return;
+    gameOver = true;
+    bankruptPlayer = player;
+    isMoving = true;
+    document.getElementById('rollDice').disabled = true;
+    document.getElementById('drawChance').disabled = true;
+    document.getElementById('drawFate').disabled = true;
+    pendingCardType = null;
+    pendingCardPlayer = null;
+    resolvePendingCard = null;
+    document.querySelectorAll('.dock-panel').forEach(panel => panel.classList.remove('pending'));
+
+    const ranking = Array.from({length:activePlayers}, (_, i) => {
+      const landValue = owned[i].reduce((sum, name) => sum + (propertyData[name]?.price || 0), 0);
+      return {player:i, cash:funds[i], landValue, total:funds[i] + landValue};
+    }).sort((a, b) => b.total - a.total || b.cash - a.cash);
+    const champion = ranking[0];
+    modalQuestion.textContent = '遊戲結束！';
+    modalPlace.textContent = `${playerNames[player]} 資金低於 $0，破產觸發遊戲結束。`;
+    modalPrice.textContent = `恭喜 ${playerNames[champion.player]} 成為雄女大富翁！`;
+    modalDetails.innerHTML = `
+      <div style="font-weight:900;text-align:center">完整排行榜</div>
+      <table class="rent-table" aria-label="遊戲結束排行榜">
+        <thead><tr><th>名次／玩家</th><th>現金</th><th>土地總價值</th><th>總資產</th></tr></thead>
+        <tbody>${ranking.map((entry, index) => `
+          <tr class="${index === 0 ? 'current-rent' : ''}">
+            <td>${['第 1 名','第 2 名','第 3 名','第 4 名'][index]}<br>${playerNames[entry.player]}${entry.player === player ? '（已破產）' : ''}</td>
+            <td>$${entry.cash.toLocaleString('zh-TW')}</td>
+            <td>$${entry.landValue.toLocaleString('zh-TW')}</td>
+            <td><strong>$${entry.total.toLocaleString('zh-TW')}</strong></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+      <button type="button" class="modal-yes" id="restartGame" style="display:block;margin:18px auto 0">再玩一局</button>`;
+    modalYes.style.display = 'none';
+    modalNo.style.display = 'none';
+    gameModal.classList.add('open');
+    document.getElementById('restartGame').addEventListener('click', restartGame);
+  };
+
+  const playerHasAssets = player => owned[player].length > 0 ||
+    [...robots[player].values()].some(count => count > 0);
+
+  const waitForLiquidation = player => {
+    if (liquidationPlayer !== player || funds[player] >= 0 || gameOver) return Promise.resolve();
+    return new Promise(resolve => { resolveLiquidation = resolve; });
+  };
+
+  const checkLiquidationResolved = player => {
+    if (liquidationPlayer !== player) return;
+    if (funds[player] < 0) {
+      if (!playerHasAssets(player)) endGameForBankruptcy(player);
+      return;
+    }
+    liquidationPlayer = null;
+    if (assetModalPlayer === player) {
+      assetModalPlayer = null;
+      assetModalForced = false;
+      gameModal.classList.remove('open');
+      modalYes.style.display = '';
+      modalNo.style.display = '';
+    }
+    refreshOwned();
+    cardDockHint.textContent = `${playerNames[player]} 已透過變賣資產補足資金，可以繼續遊戲。`;
+    const resolve = resolveLiquidation;
+    resolveLiquidation = null;
+    resolve?.();
+  };
+
+  const robotBuildPrice = (landName, robotNumber) => {
+    const landPrice = propertyData[landName].price;
+    return robotNumber === 1
+      ? Math.round(landPrice * 0.5)
+      : robotNumber === 2
+        ? Math.round((landPrice * 0.75) / 5) * 5
+        : landPrice;
+  };
+
+  const sellRobot = (player, landName) => {
+    if (!canManageAssets(player)) return;
+    const count = robots[player].get(landName) || 0;
+    if (count <= 0 || !owned[player].includes(landName) || gameOver) return;
+    const originalBuildPrice = robotBuildPrice(landName, count);
+    const refund = Math.floor(originalBuildPrice * 0.5);
+    if (count === 1) robots[player].delete(landName);
+    else robots[player].set(landName, count - 1);
+
+    const space = track.find(item => item.querySelector('.space-label')?.textContent?.trim() === landName);
+    const marker = space?.querySelector('.robot-on-space');
+    if (marker) {
+      if (count - 1 > 0) {
+        marker.textContent = `🤖×${count - 1}`;
+        marker.setAttribute('aria-label', `已放置${count - 1}隻機器人`);
+      } else marker.remove();
+    }
+    funds[player] += refund;
+    refreshOwned();
+    cardDockHint.textContent = `${playerNames[player]}變賣「${landName}」的 1 台機器人，退還 $${refund.toLocaleString('zh-TW')}。`;
+    checkLiquidationResolved(player);
+  };
+
+  const sellLand = (player, landName) => {
+    if (!canManageAssets(player)) return;
+    if (!owned[player].includes(landName) || gameOver) return;
+    const count = robots[player].get(landName) || 0;
+    if (count > 0) {
+      cardDockHint.textContent = `${playerNames[player]}，請先變賣「${landName}」上的機器人，再變賣土地。`;
+      return;
+    }
+    const refund = Math.floor(propertyData[landName].price * 0.5);
+    owned[player] = owned[player].filter(name => name !== landName);
+    funds[player] += refund;
+    refreshOwned();
+    cardDockHint.textContent = `${playerNames[player]}變賣「${landName}」，退還土地原價的 50%：$${refund.toLocaleString('zh-TW')}。`;
+    checkLiquidationResolved(player);
+  };
+
+  const canManageAssets = player => Number.isInteger(player) &&
+    player >= 0 && player < activePlayers &&
+    (player === currentPlayer || liquidationPlayer === player) && !gameOver;
+
+  const closeAssetManager = () => {
+    if (assetModalForced && liquidationPlayer === assetModalPlayer && funds[assetModalPlayer] < 0) return;
+    assetModalPlayer = null;
+    assetModalForced = false;
+    gameModal.classList.remove('open');
+    modalYes.style.display = '';
+    modalNo.style.display = '';
+    modalResolve = null;
+  };
+
+  const renderAssetManager = player => {
+    const rows = owned[player].map(name => {
+      const count = robots[player].get(name) || 0;
+      const robotBuildCosts = Array.from({length:count}, (_, index) => robotBuildPrice(name, index + 1));
+      const nextRobotRefund = count > 0 ? Math.floor(robotBuildCosts[count - 1] * 0.5) : 0;
+      const landRefund = Math.floor(propertyData[name].price * 0.5);
+      return `<div class="asset-manager-row" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(120,120,120,.25)">
+        <div style="min-width:0"><strong>${name}</strong><div style="font-size:13px;opacity:.8">機器人：${count} 台｜土地原價：$${propertyData[name].price.toLocaleString('zh-TW')}</div></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+          <button type="button" class="modal-yes" data-asset-action="robot" data-land="${name}" ${count > 0 ? '' : 'disabled'} style="font-size:12px;padding:7px 9px">賣機器人${count > 0 ? `（退 $${nextRobotRefund}）` : ''}</button>
+          <button type="button" class="modal-no" data-asset-action="land" data-land="${name}" ${count === 0 ? '' : 'disabled'} style="font-size:12px;padding:7px 9px">變賣土地（退 $${landRefund}）</button>
+        </div>
+      </div>`;
+    }).join('');
+    modalQuestion.textContent = '資產管理／變賣';
+    modalPlace.textContent = `${playerNames[player]}｜目前現金：$${funds[player].toLocaleString('zh-TW')}`;
+    modalPrice.textContent = assetModalForced
+      ? '現金不足，請變賣資產，直到資金回到 $0 以上。'
+      : '可分別變賣機器人或土地；土地上的機器人須先賣完。';
+    modalDetails.innerHTML = rows || '<p style="text-align:center">目前沒有可變賣的土地或機器人。</p>';
+    modalYes.style.display = assetModalForced ? 'none' : '';
+    modalNo.style.display = 'none';
+    if (!assetModalForced) {
+      modalYes.textContent = '關閉';
+    }
+    gameModal.classList.add('open');
+  };
+
+  const openAssetManager = (player, forced=false) => {
+    if (!canManageAssets(player)) return;
+    assetModalPlayer = player;
+    assetModalForced = forced;
+    renderAssetManager(player);
+  };
+
+  ownedList.addEventListener('click', event => {
+    const manageButton = event.target.closest('button[data-manage-player]');
+    if (!manageButton) return;
+    const player = Number(manageButton.dataset.managePlayer);
+    if (!canManageAssets(player)) return;
+    openAssetManager(player, liquidationPlayer === player);
+  });
+
+  modalDetails.addEventListener('click', event => {
+    const action = event.target.closest('button[data-asset-action]');
+    if (!action || assetModalPlayer == null) return;
+    const player = assetModalPlayer;
+    if (!canManageAssets(player)) return;
+    const landName = action.dataset.land;
+    if (action.dataset.assetAction === 'robot') sellRobot(player, landName);
+    else if (action.dataset.assetAction === 'land') sellLand(player, landName);
+    if (gameOver) return;
+    if (assetModalPlayer === player) renderAssetManager(player);
+  });
+
+  const changeFunds = (player, amount) => {
+    if (gameOver) return false;
+    funds[player] += Number(amount || 0);
+    refreshOwned();
+    if (funds[player] < 0) {
+      if (!playerHasAssets(player)) {
+        endGameForBankruptcy(player);
+      } else {
+        liquidationPlayer = player;
+        refreshOwned();
+        cardDockHint.textContent = `${playerNames[player]}現金不足！請在資產管理視窗變賣機器人或土地，直到資金回到 $0 以上。`;
+        openAssetManager(player, true);
+      }
+      return false;
+    }
+    return true;
+  };
+
+  const restartGame = () => {
+    if (timedEventTimer) { window.clearInterval(timedEventTimer); timedEventTimer = null; }
+    timedEventActive = false;
+    gameOver = false;
+    bankruptPlayer = null;
+    liquidationPlayer = null;
+    resolveLiquidation = null;
+    assetModalPlayer = null;
+    assetModalForced = false;
+    isMoving = false;
+    currentPlayer = 0;
+    pausedTurns.fill(0);
+    playerPositions.fill(0);
+    owned.forEach(list => list.splice(0));
+    robots.forEach(map => map.clear());
+    funds.fill(1500);
+    refillDecks();
+    pendingCardType = null;
+    pendingCardPlayer = null;
+    resolvePendingCard = null;
+    document.querySelectorAll('.robot-on-space').forEach(el => el.remove());
+    document.getElementById('drawChance').disabled = true;
+    document.getElementById('drawFate').disabled = true;
+    document.getElementById('drawChance').querySelector('span').textContent = '洗牌並抽一張';
+    document.getElementById('drawFate').querySelector('span').textContent = '洗牌並抽一張';
+    document.querySelectorAll('.dock-panel').forEach(panel => panel.classList.remove('pending'));
+    document.getElementById('drawnChanceCard').textContent = '';
+    document.getElementById('drawnFateCard').textContent = '';
+    document.getElementById('drawnChanceCard').classList.remove('revealed');
+    document.getElementById('drawnFateCard').classList.remove('revealed');
+    document.getElementById('chanceStatus').textContent = '尚未抽牌';
+    document.getElementById('fateStatus').textContent = '尚未抽牌';
+    cardDockHint.textContent = '走到機會或命運格時，請在此翻牌。';
+    modalYes.style.display = '';
+    modalNo.style.display = '';
+    gameModal.classList.remove('open');
+    refreshOwned();
+    renderTokens();
+    currentTurnLabel.textContent = `現在輪到：${playerNames[currentPlayer]}`;
+    result.textContent = '新的一局開始！';
+    button.disabled = false;
+  };
+
+  const handleLanding = async (player, fromCard=false) => {
+    if (gameOver) return;
+    const space = track[playerPositions[player] % track.length];
+    if (!space) return;
+    const name = space.querySelector('.space-label')?.textContent?.trim();
+    if (!name) return;
+
+    if (name === '學測倒數30天') {
+      await showTimedEvent(
+        '學測倒數30天，加油加油!',
+        '為了能夠考上理想學校，去自習室自習，暫停一回合',
+        () => {
+          const studyIndex = track.findIndex(item =>
+            item.querySelector('.space-label')?.textContent?.trim() === '自習室'
+          );
+          if (studyIndex >= 0) playerPositions[player] = studyIndex;
+          pausedTurns[player] = 1;
+          renderTokens();
+        }
+      );
+      return;
+    }
+
+    if (gameOver) return;
+    if (!space.classList.contains('property')) return;
+
+    if (name === '機會' || name === '命運') {
+      await waitForCard(name === '機會' ? 'chance' : 'fate', player);
+      return;
+    }
+
+    const owner = owned.findIndex(list => list.includes(name));
+    if (owner !== -1 && owner !== player) {
+      const robotCount = robots[owner].get(name) || 0;
+      const totalRent = propertyData[name].rents[robotCount];
+      await showPropertyInfo(name, owner, robotCount);
+      changeFunds(player, -totalRent);
+      if (!gameOver) await waitForLiquidation(player);
+      if (!gameOver) changeFunds(owner, totalRent);
+      if (!gameOver && liquidationPlayer !== player) cardDockHint.textContent = `${playerNames[player]}支付 ${playerNames[owner]} 過路費 $${totalRent.toLocaleString('zh-TW')}。`;
+      return;
+    }
+
+    if (owner === -1) {
+      const landPrice = propertyData[name].price;
+      const buy = await askChoice(`要購買「${name}」嗎？`, `地點：${name}`, `土地價格：$${landPrice}`);
+      if (gameOver || !buy) return;
+      if (funds[player] < landPrice) {
+        await askChoice('資金不足，無法購買土地。', `目前資金：$${funds[player]}｜需要：$${landPrice}`, '請先累積資金。');
+        return;
+      }
+      if (!changeFunds(player, -landPrice)) return;
+      owned[player].push(name);
+      refreshOwned();
+    }
+
+    const count = robots[player].get(name) || 0;
+    if (count >= 3) {
+      await showPropertyInfo(name, player, count);
+      return;
+    }
+    const nextRobotNumber = count + 1;
+    const landPrice = propertyData[name].price;
+    const robotPrice = nextRobotNumber === 1
+      ? Math.round(landPrice * 0.5)
+      : nextRobotNumber === 2
+        ? Math.round((landPrice * 0.75) / 5) * 5
+        : landPrice;
+    const addRobot = await askChoice(
+      `要購買第 ${nextRobotNumber} 隻機器人嗎？`,
+      `地點：${name}｜目前已有：${count}/3 隻`,
+      `本次購買第 ${nextRobotNumber} 隻，需花費：$${robotPrice}`,
+      `計價比例：${nextRobotNumber === 1 ? '土地價 50%' : nextRobotNumber === 2 ? '土地價 75%（四捨五入至 5 元倍數）' : '土地價 100%'}`
+    );
+    if (gameOver || !addRobot) return;
+    if (funds[player] < robotPrice) {
+      await askChoice('資金不足，無法購買機器人。', `本次是第 ${nextRobotNumber} 隻機器人｜目前資金：$${funds[player]}`, `本次需要：$${robotPrice}，請先累積資金。`);
+      return;
+    }
+
+    if (!changeFunds(player, -robotPrice)) return;
+    robots[player].set(name, count + 1);
+    const marker = space.querySelector('.robot-on-space') || document.createElement('span');
+    marker.className = 'robot-on-space';
+    marker.textContent = `🤖${count + 1 > 1 ? `×${count + 1}` : ''}`;
+    marker.setAttribute('aria-label', `已放置${count + 1}隻機器人`);
+    if (!marker.parentElement) space.appendChild(marker);
+    refreshOwned();
+  };
+
+
+  // 依照棋盤位置建立逆時針路線：起點→底邊向左→左側向上→頂邊向右→右側向下。
+  const getGridArea = el => {
+    const m = el.getAttribute('style')?.match(/grid-area:\s*(\d+)\s*\/\s*(\d+)\s*\/\s*(\d+)\s*\/\s*(\d+)/);
+    return m ? m.slice(1).map(Number) : null;
+  };
+  const spaces = [...document.querySelectorAll('.board > .space')];
+  const coords = spaces.map(el => ({el, g:getGridArea(el)})).filter(x => x.g);
+  const startSpace = coords.find(x => x.el.classList.contains('start'));
+  const bottom = coords.filter(x => x.g[0] >= 10).sort((a,b)=>b.g[1]-a.g[1]);
+  const left = coords.filter(x => x.g[1] === 1 && x.g[0] < 10).sort((a,b)=>b.g[0]-a.g[0]);
+  const top = coords.filter(x => x.g[0] === 1 && x.g[1] > 1).sort((a,b)=>a.g[1]-b.g[1]);
+  const right = coords.filter(x => x.g[1] === 10 && x.g[0] > 1).sort((a,b)=>a.g[0]-b.g[0]);
+  track = [...bottom, ...left, ...top, ...right].map(x=>x.el);
+  // 起點固定為路線第 0 格，去除重複格並確保路線完整。
+  track = [...new Set(track)];
+  if (startSpace) {
+    track = [startSpace.el, ...track.filter(el=>el!==startSpace.el)];
+  }
+
+  const tokenColors = ['#8f294c','#285c88','#98702c','#39734c'];
+  const renderTokens = () => {
+    spaces.forEach(space => {
+      space.querySelectorAll('.player-zebra').forEach(token=>token.remove());
+      space.classList.remove('has-players');
+    });
+    playerPositions.slice(0,activePlayers).forEach((position, player) => {
+      const target = track[position % track.length];
+      if (!target) return;
+      target.classList.add('has-players');
+      const token = document.createElement('span');
+      token.className = `player-zebra p${player+1}`;
+      token.setAttribute('aria-label',`${playerNames[player]}的斑馬`);
+      token.title = playerNames[player];
+      token.innerHTML = '<span class="zebra-glyph">🦓</span>';
+      // 同格斑馬稍微錯開，避免重疊。
+      const offsets = [[-27,3],[0,3],[27,3], [0,27]];
+      token.style.left = `calc(50% + ${offsets[player][0]}px)`;
+      token.style.bottom = `${offsets[player][1]}px`;
+      target.appendChild(token);
+    });
+  };
+
+  button.addEventListener('click', () => {
+    if (!activePlayers || isMoving || timedEventActive || gameOver) return;
+    const value = Math.floor(Math.random() * 6) + 1;
+    face.innerHTML = Array.from({length: 9}, (_, index) =>
+      `<i class="pip ${patterns[value].includes(index) ? '' : 'hidden'}"></i>`
+    ).join('');
+    face.classList.remove('rolling');
+    void face.offsetWidth;
+    face.classList.add('rolling');
+    result.textContent = `${playerNames[currentPlayer]} 擲出 ${value} 點！`;
+    button.setAttribute('aria-label', `擲出 ${value} 點，再按一次重新擲骰`);
+    isMoving = true;
+    let moved = 0;
+    let startBonusMessages = [];
+    // 擲骰者先移動，移動完成後才換下一位。
+    const movingPlayer = currentPlayer;
+    const advance = () => {
+      if (moved >= value) {
+        (async () => {
+          await handleLanding(movingPlayer);
+          if (gameOver) return;
+          if (startBonusMessages.length) {
+            const existingMessage = cardDockHint.textContent.trim();
+            cardDockHint.textContent = `${existingMessage ? existingMessage + '\n' : ''}${startBonusMessages.join('\n')}`;
+          }
+          isMoving = false;
+          await advanceToNextPlayer(movingPlayer);
+        })();
+        return;
+      }
+      const previousPosition = playerPositions[movingPlayer];
+      const nextPosition = (previousPosition + 1) % track.length;
+      playerPositions[movingPlayer] = nextPosition;
+      if (previousPosition === track.length - 1 && nextPosition === 0) {
+        changeFunds(movingPlayer, 1500);
+        if (gameOver) return;
+        startBonusMessages.push(`${playerNames[movingPlayer]}經過起點，獲得 $1,500！`);
+      }
+      moved++;
+      renderTokens();
+      window.setTimeout(advance, 220);
+    };
+    advance();
+  });
+
+  face.addEventListener('animationend', () => face.classList.remove('rolling'));
+
+  // 機會牌卡：僅有資金增加或減少。
+  const chanceCards = [
+    {text:'校慶園遊會擺攤大賣，你調的飲料被搶購一空！｜資金 +200', type:'money', amount:200},
+    {text:'段考數學居然及格還拿高分，獲得家長獎學金！｜資金 +150', type:'money', amount:150},
+    {text:'在榕園散步時撿到一張學生證，送去學務處後獲得失主感謝紅包。｜資金 +100', type:'money', amount:100},
+    {text:'代表學校參加全市科展獲得佳作，領到獎金。｜資金 +250', type:'money', amount:250},
+    {text:'幫同學跑腿買熱食部早餐，同學慷慨多給了跑腿費。｜資金 +50', type:'money', amount:50},
+    {text:'忘了帶體育服，趕快衝去合作社重買一套。｜資金 -100', type:'money', amount:-100},
+    {text:'社團成發籌備超支，大家一起分攤道具與場佈費用。｜資金 -150', type:'money', amount:-150},
+    {text:'搭捷運睡過頭忘記刷卡，補票加買飲料壓壓驚。｜資金 -80', type:'money', amount:-80},
+    {text:'化學實驗課不小心打破燒杯，照價賠償器材費。｜資金 -120', type:'money', amount:-120},
+    {text:'斑馬節（校慶）限量紀念徽章與帆布袋開賣，忍不住包款了！｜資金 -180', type:'money', amount:-180}
+  ];
+  // 命運牌卡：競賽、實體活動、純資金變動三種類型。
+  const fateCards = [
+    {text:'[實體競賽] 雄女熱舞／儀隊節奏大挑戰！所有玩家原地聽口令比反應，最快做對指定動作（或猜拳贏到最後）的玩家，贏得「最佳表演獎」！｜贏家資金 +150', type:'competition', prize:150},
+    {text:'[實體競賽] 搶救學測英文單字王！所有玩家限時 15 秒說出 3 個 K 開頭的英文單字，最快完成（或由大家票選贏家）者獲得獎金。｜贏家資金 +120', type:'competition', prize:120},
+    {text:'[實體競賽] 斑馬黑白配！所有玩家進行一輪「黑白配」或猜拳淘汰賽，最後的贏家獲得合作社招待金。｜贏家資金 +100', type:'competition', prize:100},
+    {text:'[實體競賽] 體育館折返跑模擬賽！所有玩家用剪刀石頭布挑戰「連贏兩把」或指定小遊戲，最先達成者為冠軍。｜贏家資金 +150', type:'competition', prize:150},
+    {text:'[實體活動] 拍張斑馬姐妹照！全體玩家立刻面向大家比一個最有氣勢的「愛心或 YB 手勢」，停留 3 秒。｜無後續動作', type:'activity'},
+    {text:'[實體活動] 模擬下課鐘響！全體玩家一起起立伸個懶腰、喊一聲「下課囉～！」再坐下。｜無後續動作', type:'activity'},
+    {text:'[實體活動] 校慶歡呼練習！所有人跟著抽牌玩家拍手打節拍（拍拍—停—拍拍），營造校園氣氛。｜無後續動作', type:'activity'},
+    {text:'[實體活動] 榕園放空時間！所有玩家閉上眼睛深呼吸 5 秒鐘，想像自己正坐在榕園樹下吹風。｜無後續動作', type:'activity'},
+    {text:'[資金變動] 抽中雄女校友會頒發的「優秀斑馬獎助學金」！｜資金 +200', type:'money', amount:200},
+    {text:'[資金變動] 放學後和朋友約去鹽埕區吃美食，不小心點太多。｜資金 -100', type:'money', amount:-100},
+    {text:'[資金變動] 發現明天是週一但作業已經全部寫完，神清氣爽，雖然沒賺錢但也沒花錢！｜資金不變（0）', type:'money', amount:0},
+    {text:'[資金變動] 走在走廊上不小心跟別班同學撞在一起，對方沒事、你的資料也都撿回來了，平安度過一回合。｜資金不變（0）', type:'money', amount:0}
+  ];
+  let shuffledChanceDeck = [], shuffledFateDeck = [];
+  const shuffleDeck = deck => {
+    const copy = [...deck];
+    for (let i=copy.length-1;i>0;i--) {
+      const j = Math.floor(Math.random()*(i+1));
+      [copy[i],copy[j]]=[copy[j],copy[i]];
+    }
+    return copy;
+  };
+  const refillDecks = () => {
+    shuffledChanceDeck = shuffleDeck(chanceCards);
+    shuffledFateDeck = shuffleDeck(fateCards);
+  };
+  refillDecks();
+  const drawChanceCard = () => {
+    if (!shuffledChanceDeck.length) shuffledChanceDeck = shuffleDeck(chanceCards);
+    return shuffledChanceDeck.pop();
+  };
+  const drawFateCard = () => {
+    if (!shuffledFateDeck.length) shuffledFateDeck = shuffleDeck(fateCards);
+    return shuffledFateDeck.pop();
+  };
+  document.getElementById('drawChance').addEventListener('click', () => drawPendingCard('chance'));
+  document.getElementById('drawFate').addEventListener('click', () => drawPendingCard('fate'));
+
+  // 開始畫面：選擇玩家人數後才進入棋盤。
+  document.querySelectorAll('.player-option').forEach(option => {
+    option.addEventListener('click', () => {
+      const count = Number(option.dataset.players);
+      activePlayers = count;
+      gameOver = false;
+      bankruptPlayer = null;
+      liquidationPlayer = null;
+      resolveLiquidation = null;
+      assetModalPlayer = null;
+      assetModalForced = false;
+      button.disabled = false;
+      currentPlayer = 0;
+      pausedTurns.fill(0);
+      timedEventActive = false;
+      if (timedEventTimer) { window.clearInterval(timedEventTimer); timedEventTimer = null; }
+      modalYes.style.display = ''; modalNo.style.display = '';
+      playerPositions.fill(0);
+      owned.forEach(list=>list.splice(0)); robots.forEach(map=>map.clear()); funds.fill(1500); refillDecks(); pendingCardType=null; pendingCardPlayer=null; resolvePendingCard=null; document.getElementById("drawChance").disabled=true; document.getElementById("drawFate").disabled=true; document.getElementById("drawChance").querySelector("span").textContent="洗牌並抽一張"; document.getElementById("drawFate").querySelector("span").textContent="洗牌並抽一張"; document.querySelectorAll(".dock-panel").forEach(p=>p.classList.remove("pending")); cardDockHint.textContent="走到機會或命運格時，請在此翻牌。";
+      document.querySelectorAll(".robot-on-space").forEach(el=>el.remove()); refreshOwned();
+      playerCountLabel.textContent = `遊玩人數：${count} 人`;
+      currentTurnLabel.textContent = '現在輪到：玩家 1';
+      renderTokens();
+      document.body.classList.add('game-started');
+    });
+  });
+
+
+})();
+</script>
+
+</body>
+</html>
